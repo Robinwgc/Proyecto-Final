@@ -1,0 +1,73 @@
+<div class="navbar">
+    <button id="toggle-sidebar" class="menu-btn">
+        ☰
+    </button>
+
+    <div class="navbar-left">
+        <h2>Administración Villa Prada</h2>
+    </div>
+
+    <div class="navbar-right">
+        <span id="navbar-user"></span>
+        <button id="btn-logout" class="logout-btn">Cerrar Sesión</button>
+    </div>
+</div>
+
+<style>
+.navbar {
+    width: 100%;
+    height: 60px;
+    background: #2D466B;     /* azul corporativo */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+}
+
+.menu-btn {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logout-btn {
+    background: #C7B08A;     /* dorado corporativo */
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #1E293B;
+}
+
+.logout-btn:hover {
+    background: #B89252;
+}
+</style>
+
+<script>
+document.getElementById("toggle-sidebar").onclick = () => {
+    document.getElementById("sidebar").classList.toggle("collapsed");
+};
+
+const userData = JSON.parse(localStorage.getItem("usuario"));
+if (userData) {
+    document.getElementById("navbar-user").innerText =
+        `${userData.nombres} (${userData.rol})`;
+}
+
+document.getElementById("btn-logout").onclick = () => {
+  localStorage.clear();
+  window.location.href = "/admin/login.html";
+};
+</script>
